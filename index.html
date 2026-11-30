@@ -388,9 +388,10 @@ footer .fine.credit{margin-top:.5rem;padding-top:0;border-top:none}
 #members .group-title{font-family:var(--display);font-size:1.28rem;font-weight:600;color:var(--teal-ink);margin-top:2.4rem}
 #members .group-sub{font-size:.92rem;color:rgba(36,28,20,.72);margin-top:.15rem}
 #members .member-grid{margin-top:1.1rem}
-.member{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.42rem;padding:1rem .55rem .9rem;border:1px solid transparent;border-radius:16px;background:transparent;font:inherit;color:inherit;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease}
-.member:hover{transform:translateY(-3px);background:#FFFCF6;border-color:var(--line);box-shadow:0 8px 20px rgba(36,28,20,.09)}
-.member:focus-visible{outline:2px solid var(--river);outline-offset:3px}
+.member{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.42rem;padding:1rem .55rem .9rem;border:1px solid transparent;border-radius:16px;background:transparent;font:inherit;color:inherit;transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease}
+button.member{cursor:pointer}
+button.member:hover{transform:translateY(-3px);background:#FFFCF6;border-color:var(--line);box-shadow:0 8px 20px rgba(36,28,20,.09)}
+button.member:focus-visible{outline:2px solid var(--river);outline-offset:3px}
 .member.is-active{background:#FFFCF6;border-color:var(--river);box-shadow:0 8px 22px rgba(36,28,20,.12)}
 .bead{position:relative;overflow:hidden;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1.42rem;color:#fff;background:radial-gradient(circle at 32% 28%, #1FB6B0, var(--turquoise) 62%, var(--turquoise-deep));box-shadow:inset 0 2px 6px rgba(255,255,255,.25), 0 3px 9px rgba(10,107,105,.22);margin-bottom:.85rem;letter-spacing:.02em}
 .member .bead{margin-bottom:.1rem}
@@ -410,7 +411,6 @@ footer .fine.credit{margin-top:.5rem;padding-top:0;border-top:none}
 .md-close:hover{background:#FFF4E6;border-color:var(--clay)}
 .md-close:focus-visible{outline:2px solid var(--river);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.member,.member-detail{transition:none;animation:none}}
-.member-note{margin-top:2rem;font-size:.86rem;color:rgba(36,28,20,.6);font-style:italic}
 /* partner logos */
 .partner-logos{margin-top:1.8rem;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:1.2rem}
 @media (max-width:900px){.partner-logos{grid-template-columns:repeat(2,1fr)}}
@@ -738,182 +738,158 @@ a.plogo:focus-visible{outline:2px solid var(--river);outline-offset:2px}
     <p class="section-lede" data-en="River Sisters Congreso is the broader community body — Native / Chicano / Mexicano leaders, elders, and organizers who speak for the River. Its Council serves as the Congreso’s leadership." data-es="Congreso de las Hermanas del Río es el cuerpo comunitario más amplio, líderes, ancianos y organizadores Nativos / Chicanos / Mexicanos que hablan por el Río. Su Concejo sirve como el liderazgo del Congreso.">River Sisters Congreso is the broader community body — Native / Chicano / Mexicano leaders, elders, and organizers who speak for the River. Its Council serves as the Congreso’s leadership.</p>
     <!-- Real portraits: add data-photo to a member's .bead, e.g.
          <span class="bead" data-photo="images/nita-gonzales.jpg" aria-hidden="true">NG</span>
-         The photo fills the circle; if it's missing or fails to load, the initials show instead. -->
+         The photo fills the circle; if it's missing or fails to load, the initials show instead.
+         Bios: cards are plain <div class="member"> for now (no details yet). To give a member a
+         clickable detail panel, change their card to
+         <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+         and add <span class="bio" hidden data-en="..." data-es="...">...</span> inside it. -->
     <p class="group-title" data-en="Council" data-es="Concejo">Council</p>
     <p class="group-sub" data-en="The leadership body of the Congreso." data-es="El cuerpo de liderazgo del Congreso.">The leadership body of the Congreso.</p>
     <div class="member-grid">
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      <div class="member">
         <span class="bead" aria-hidden="true">NG</span>
         <span class="m-name">Nita Gonzales</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">TT</span>
         <span class="m-name">Tink Tinker</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">TL</span>
         <span class="m-name">Thomas Lopez</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">CC</span>
         <span class="m-name">Carlos Castaneda</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">SF</span>
         <span class="m-name">Shannon Francis</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">RH</span>
         <span class="m-name">Rosean Howard</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">CB</span>
         <span class="m-name">Cecelia Bull Bear</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">PA</span>
         <span class="m-name">Patti Archambault</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">KG</span>
         <span class="m-name">Karen Gonzales</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">JB</span>
         <span class="m-name">Jazmin Bojorquez Estrada</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">SL</span>
         <span class="m-name">Solicia E. Lopez</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">GA</span>
         <span class="m-name">Giselle Arroyo</span>
         <span class="role" data-en="Council" data-es="Concejo">Council</span>
-        <span class="bio" hidden>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</span>
-      </button>
+      </div>
     </div>
     <p class="group-title" data-en="Colorado Congreso Members" data-es="Miembros del Congreso Colorado">Colorado Congreso Members</p>
     <p class="group-sub" data-en="The broader community body of the Colorado Congreso." data-es="El cuerpo comunitario más amplio del Congreso Colorado.">The broader community body of the Colorado Congreso.</p>
     <div class="member-grid">
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      <div class="member">
         <span class="bead" aria-hidden="true">VO</span>
         <span class="m-name">Virginia Ortiz</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">RA</span>
         <span class="m-name">Ryan Aids</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">VC</span>
         <span class="m-name">Vivian Cervantes</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">SW</span>
         <span class="m-name">Shane Wright</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">AG</span>
         <span class="m-name">Ashley Grace</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">VG</span>
         <span class="m-name">Victor Galvan Ramirez</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">GL</span>
         <span class="m-name">George Lim</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">FH</span>
         <span class="m-name">Fabby Hillyard</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">VG</span>
         <span class="m-name">Valerie Gonzales</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">CG</span>
         <span class="m-name">Cynthia Gallegos</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">RW</span>
         <span class="m-name">Rick Williams</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">CM</span>
         <span class="m-name">Caitt Maeve</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">JS</span>
         <span class="m-name">Jessica Stevens</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">CS</span>
         <span class="m-name">Cheryl Spector</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">KR</span>
         <span class="m-name">Kia Ruiz</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</span>
-      </button>
-      <button class="member" type="button" aria-expanded="false" aria-controls="member-detail">
+      </div>
+      <div class="member">
         <span class="bead" aria-hidden="true">MV</span>
         <span class="m-name">Molly Veldkamp</span>
         <span class="role" data-en="Congreso Member" data-es="Miembro del Congreso">Congreso Member</span>
-        <span class="bio" hidden>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</span>
-      </button>
+      </div>
     </div>
     <div id="member-detail" class="member-detail" role="region" aria-live="polite" data-en-label="Selected member" data-es-label="Miembro seleccionado" aria-label="Selected member" hidden>
       <button class="md-close" type="button" aria-label="Close" data-en-title="Close" data-es-title="Cerrar" title="Close">&times;</button>
@@ -924,7 +900,6 @@ a.plogo:focus-visible{outline:2px solid var(--river);outline-offset:2px}
         <p class="md-bio"></p>
       </div>
     </div>
-    <p class="member-note" data-en="Placeholder bios and portraits shown — real photos and biographies to be provided by each member." data-es="Se muestran biografías y retratos de marcador de posición — las fotos y biografías reales serán proporcionadas por cada miembro.">Placeholder bios and portraits shown — real photos and biographies to be provided by each member.</p>
   </div>
 </section>
 
@@ -1706,7 +1681,7 @@ nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove
   const root=document.querySelector('#members');
   const panel=document.getElementById('member-detail');
   if(!root||!panel)return;
-  const allMembers=()=>root.querySelectorAll('.member-grid .member');
+  const allMembers=()=>root.querySelectorAll('.member-grid button.member');
   const dBead=panel.querySelector('.bead'),dName=panel.querySelector('.md-name'),
         dRole=panel.querySelector('.md-role'),dBio=panel.querySelector('.md-bio'),
         dClose=panel.querySelector('.md-close');
@@ -1744,7 +1719,7 @@ nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove
     if(focusBack&&prev)prev.focus();
   };
   root.addEventListener('click',e=>{
-    const member=e.target.closest('.member');
+    const member=e.target.closest('button.member');
     if(!member||!root.contains(member))return;
     member===current?close(true):open(member);
   });
